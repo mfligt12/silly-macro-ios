@@ -143,9 +143,9 @@ struct HiveScreen: View {
                     .font(.system(size: 15, weight: .bold)).foregroundStyle(confirmed ? pal.green : pal.gold)
                 Note("Respawning always returns you to the hive you own, and the app checks the hive prompt each time. The slot number only sets the walk distance to the ramp. Slot 3 is the hive straight ahead of spawn.", size: 12)
                 HStack(spacing: 6) {
-                    Button("−") { slot = max(1, slot - 1); confirmed = false }.buttonStyle(Pill())
-                    Button("+") { slot = min(6, slot + 1); confirmed = false }.buttonStyle(Pill())
-                    Button("Confirm slot") { confirmed = true }.buttonStyle(Pill(kind: .primary)).layoutPriority(1)
+                    Button("−") { slot = max(1, slot - 1); confirmed = false }.buttonStyle(Pill()).frame(width: 72)
+                    Button("+") { slot = min(6, slot + 1); confirmed = false }.buttonStyle(Pill()).frame(width: 72)
+                    Button("Confirm slot") { confirmed = true }.buttonStyle(Pill(kind: .primary))
                 }
                 ToggleRow(label: "If this hive is taken, use the nearest free one (3 first)", on: true)
                 StepperRow(label: "Time in the field before converting", value: 12, range: 1...60, format: { "\(Int($0)) min" })
