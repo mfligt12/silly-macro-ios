@@ -1,0 +1,29 @@
+# Builds an UNSIGNED SillyMacro.ipa on a GitHub-hosted Mac. Sign + install it from Windows with Sideloadly.
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  ipa:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build (no signing)
+        run: |
+          xcodebuild -project SillyMacro.xcodeproj -scheme SillyMacro -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/SillyMacro.app Payload/
+          zip -qry SillyMacro.ipa Payload
+          ls -lh SillyMacro.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SillyMacro-ipa
+          path: SillyMacro.ipa

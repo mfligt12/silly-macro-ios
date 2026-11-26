@@ -1,0 +1,30 @@
+<!-- Hand-copied from BeeMacro/res/drawable/ic_launcher.xml (same paths). The background fills the whole square: iOS rounds app icons itself. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 100 100" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="10" y1="4" x2="98" y2="104">
+      <stop offset="0" stop-color="#2B1466"/><stop offset="1" stop-color="#090616"/>
+    </linearGradient>
+    <clipPath id="body"><path d="M54,33c14,0 24,11 24,25s-10,26 -24,26s-24,-12 -24,-26s10,-25 24,-25z"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="100" height="100" fill="url(#bg)"/>
+  <path stroke="#8B5CF6" stroke-opacity="0.2" stroke-width="1.2" fill="none" d="M22,14l9,5v10l-9,5l-9,-5v-10zM86,70l9,5v10l-9,5l-9,-5v-10zM80,12l7,4v8l-7,4l-7,-4v-8zM20,78l7,4v8l-7,4l-7,-4v-8z"/>
+  <path stroke="#1B0F33" stroke-width="3" stroke-linecap="round" fill="none" d="M45,34c-3,-8 -6,-12 -10,-14"/>
+  <circle cx="35" cy="20" r="3.5" fill="#1B0F33"/>
+  <path stroke="#1B0F33" stroke-width="3" stroke-linecap="round" fill="none" d="M61,33c4,-9 11,-10 14,-5"/>
+  <circle cx="76" cy="31" r="3.5" fill="#1B0F33"/>
+  <path fill="#22D3EE" fill-opacity="0.6" stroke="#B8F3FF" stroke-width="1.2" d="M37,46c-12,-6 -22,-2 -21,6c1,7 12,8 23,2z"/>
+  <path fill="#22D3EE" fill-opacity="0.6" stroke="#B8F3FF" stroke-width="1.2" d="M71,46c12,-6 22,-2 21,6c-1,7 -12,8 -23,2z"/>
+  <g clip-path="url(#body)">
+    <path fill="#FFC233" d="M54,33c14,0 24,11 24,25s-10,26 -24,26s-24,-12 -24,-26s10,-25 24,-25z"/>
+    <path fill="#F59E0B" d="M30,64h48v20h-48z"/>
+    <path fill="#2A1650" d="M28,66c8,3 40,3 52,0v6c-12,3 -44,3 -52,0zM30,77c8,3 38,3 48,0v8h-48z"/>
+  </g>
+  <circle cx="45" cy="51" r="8" fill="#FFF" stroke="#1B0F33" stroke-width="1.5"/>
+  <circle cx="64" cy="49" r="10" fill="#FFF" stroke="#1B0F33" stroke-width="1.5"/>
+  <circle cx="42" cy="54" r="3.6" fill="#1B0F33"/>
+  <circle cx="68" cy="45" r="4.4" fill="#1B0F33"/>
+  <circle cx="69.5" cy="43.5" r="1.4" fill="#FFF"/>
+  <path fill="#1B0F33" d="M46,60c4,5 13,5 17,-1c-5,2 -12,2 -17,1z"/>
+  <path fill="#FF5C93" d="M55,62c3,0 5,2 4,5c-1,3 -5,3 -6,0c-1,-2 0,-5 2,-5z"/>
+  <path fill="#22D3EE" d="M88,40l1.8,4.2l4.2,1.8l-4.2,1.8l-1.8,4.2l-1.8,-4.2l-4.2,-1.8l4.2,-1.8z"/>
+</svg>
