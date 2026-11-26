@@ -27,3 +27,42 @@ jobs:
         with:
           name: SillyMacro-ipa
           path: SillyMacro.ipa
+
+      # Simulator build: upload SillyMacro-sim.zip to appetize.io to use the app in a browser
+      - name: Build for the simulator
+        run: |
+          xcodebuild -project SillyMacro.xcodeproj -scheme SillyMacro -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build
+          cd build/Build/Products/Release-iphonesimulator && zip -qry "$GITHUB_WORKSPACE/SillyMacro-sim.zip" SillyMacro.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SillyMacro-sim
+          path: SillyMacro-sim.zip
+
+      - name: Screenshots of every screen
+        run: |
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          echo "Simulator: $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 || true
+          xcrun simctl install "$UDID" build/Build/Products/Release-iphonesimulator/SillyMacro.app
+          mkdir shots
+          shot() {   # name, then launch arguments
+            name=$1; shift
+            xcrun simctl launch --terminate-running-process "$UDID" com.iipxp.sillymacro.shell "$@"
+            sleep 4
+            xcrun simctl io "$UDID" screenshot "shots/$name.png"
+          }
+          shot 1-login
+          n=2
+          for s in home hive redhive music stats settings; do shot "$n-$s" -theme default -screen $s; n=$((n+1)); done
+          shot 8-home-light -theme light -screen home
+          shot 9-home-redhive -theme red -screen home
+          shot 10-home-black -theme dark -screen home
+          ls -l shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SillyMacro-screenshots
+          path: shots

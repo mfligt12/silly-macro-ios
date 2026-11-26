@@ -4,6 +4,7 @@ A SwiftUI copy of the Silly Macro Android app's look: Home dashboard, Hive, Red 
 
 ## Build (no Mac needed)
 Every push runs `.github/workflows/ios.yml` on a GitHub macOS runner. It runs XcodeGen (`project.yml`) and an unsigned `xcodebuild`, then uploads **SillyMacro-ipa** as an artifact.
+Each run also uploads **SillyMacro-sim** (a simulator build: upload `SillyMacro-sim.zip` to appetize.io to use the app in a browser, no iPhone needed) and **SillyMacro-screenshots** (every screen, from a cloud iPhone simulator).
 
 ```powershell
 gh run watch

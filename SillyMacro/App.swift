@@ -33,7 +33,7 @@ struct Root: View {
         let pal = Palette(theme: theme, accent: UInt32(truncatingIfNeeded: accent))
         ZStack(alignment: .bottom) {
             HoneyBackground()
-            if signedIn { Shell() } else { Login() }
+            if signedIn || UserDefaults.standard.string(forKey: "screen") != nil { Shell() } else { Login() }
             if let t = toast {
                 Text(t).font(.system(size: 13)).foregroundStyle(pal.txt).multilineTextAlignment(.center)
                     .padding(.horizontal, 16).padding(.vertical, 12)
@@ -113,7 +113,9 @@ struct Shell: View {
     @Environment(\.pal) var pal
     @Environment(\.motion) var motion
     @EnvironmentObject var run: DemoRun
-    @State var current = "home"
+    // `-screen hive` at launch skips sign-in and opens that page (the CI screenshots use it). Launch arguments land in
+    // UserDefaults, so `-theme light` works the same way with no extra code.
+    @State var current = UserDefaults.standard.string(forKey: "screen") ?? "home"
     @State var drawerOpen = false
 
     var body: some View {
